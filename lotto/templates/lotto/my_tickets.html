@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8">
+    <title>내 로또 티켓</title>
+</head>
+<body>
+<h1>내 로또 티켓</h1>
+
+{% if tickets %}
+<table border="1" cellpadding="4">
+    <tr>
+        <th>회차</th>
+        <th>번호</th>
+        <th>수동/자동</th>
+        <th>구매시간</th>
+    </tr>
+    {% for t in tickets %}
+    <tr>
+        <td>{{ t.draw.round }}</td>
+        <td>{{ t.numbers }}</td>
+        <td>{% if t.is_manual %}수동{% else %}자동{% endif %}</td>
+        <td>{{ t.created_at }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% else %}
+<p>아직 구매한 티켓이 없습니다.</p>
+{% endif %}
+
+<p>
+    <a href="{% url 'lotto:buy_ticket' %}">티켓 구매하러 가기</a> |
+    <a href="{% url 'lotto:results' %}">이번 회차 당첨 결과 보기</a> |
+    <a href="{% url 'lotto:home' %}">홈으로</a>
+</p>
+</body>
+</html>

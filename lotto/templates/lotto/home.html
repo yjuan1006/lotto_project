@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8">
+    <title>로또 홈</title>
+</head>
+<body>
+
+<h1>로또 웹 사이트</h1>
+
+<!-- 로그인 / 로그아웃 / 회원가입 -->
+<p>
+    {% if user.is_authenticated %}
+        안녕하세요, <b>{{ user.username }}</b> 님!
+        <form method="post" action="{% url 'logout' %}" style="display:inline;">
+            {% csrf_token %}
+            <button type="submit">로그아웃</button>
+        </form>
+    {% else %}
+        <a href="{% url 'login' %}">로그인</a> |
+        <a href="{% url 'lotto:signup' %}">회원가입</a> 
+    {% endif %}
+</p>
+
+<hr>
+
+<h2>현재 회차 정보</h2>
+{% if latest_draw %}
+    <p>
+        <b>회차:</b> {{ latest_draw.round }}회차<br>
+        <b>추첨일:</b> {{ latest_draw.draw_date }}<br>
+
+        <b>당첨 번호:</b>
+        {% if latest_draw.n1 %}
+            {{ latest_draw.n1 }}, {{ latest_draw.n2 }}, {{ latest_draw.n3 }},
+            {{ latest_draw.n4 }}, {{ latest_draw.n5 }}, {{ latest_draw.n6 }}
+            + 보너스 {{ latest_draw.bonus }}
+        {% else %}
+            아직 추첨되지 않았습니다.
+        {% endif %}
+        <br>
+
+        <b>판매 티켓 수:</b> {{ latest_draw.ticket_count }} 장
+    </p>
+{% else %}
+    <p>아직 등록된 회차가 없습니다.</p>
+{% endif %}
+
+<hr>
+
+<h2>메뉴</h2>
+<ul>
+    <li><a href="{% url 'lotto:buy_ticket' %}">티켓 구매하기</a></li>
+    <li><a href="{% url 'lotto:my_tickets' %}">내 티켓 보기</a></li>
+    <li><a href="{% url 'lotto:results' %}">당첨 결과 확인</a></li>
+</ul>
+
+</body>
+</html>

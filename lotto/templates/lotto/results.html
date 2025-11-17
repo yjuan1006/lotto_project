@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8">
+    <title>{{ draw.round }}회차 당첨 결과</title>
+</head>
+<body>
+<h1>{{ draw.round }}회차 당첨 결과</h1>
+
+<p>
+    <b>추첨일:</b> {{ draw.draw_date }}<br>
+    <b>당첨 번호:</b>
+    {{ draw.n1 }}, {{ draw.n2 }}, {{ draw.n3 }},
+    {{ draw.n4 }}, {{ draw.n5 }}, {{ draw.n6 }}
+    + 보너스 {{ draw.bonus }}
+</p>
+
+{% if results %}
+<table border="1" cellpadding="4">
+    <tr>
+        <th>구매 번호</th>
+        <th>일치 개수</th>
+        <th>보너스 포함?</th>
+        <th>등수</th>
+        <th>예상 상금</th>
+        <th>구매시간</th>
+    </tr>
+    {% for r in results %}
+    <tr>
+        <td>{{ r.ticket.numbers }}</td>
+        <td>{{ r.match_count }}</td>
+        <td>{% if r.bonus_match %}예{% else %}아니오{% endif %}</td>
+        <td>{% if r.rank %}{{ r.rank }}등{% else %}꽝{% endif %}</td>
+        <td>{% if r.prize %}{{ r.prize }} 원{% else %}0 원{% endif %}</td>
+        <td>{{ r.ticket.created_at }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% else %}
+<p>이번 회차에 구매한 티켓이 없습니다.</p>
+{% endif %}
+
+<p>
+    <a href="{% url 'lotto:buy_ticket' %}">티켓 구매하러 가기</a> |
+    <a href="{% url 'lotto:my_tickets' %}">내 티켓 보기</a> |
+    <a href="{% url 'lotto:home' %}">홈으로</a>
+</p>
+</body>
+</html>

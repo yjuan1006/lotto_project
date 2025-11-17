@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8">
+    <title>{{ latest_draw.round }}회차 로또 구매</title>
+</head>
+<body>
+<h1>{{ latest_draw.round }}회차 로또 구매</h1>
+<p>추첨일: {{ latest_draw.draw_date }}</p>
+
+<form method="post">
+    {% csrf_token %}
+
+    <p>
+        <label><input type="radio" name="mode" value="manual" checked> 수동</label>
+        <label><input type="radio" name="mode" value="auto"> 자동</label>
+    </p>
+
+    <p>수동 선택 시 번호(1~45) 입력:</p>
+    <table border="1" cellpadding="4">
+        {% for i in "123456" %}
+        <tr>
+            <td>번호 {{ forloop.counter }}</td>
+            <td><input type="number" name="n{{ forloop.counter }}" min="1" max="45"></td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <p><button type="submit">구매하기</button></p>
+</form>
+
+<p>
+    <a href="{% url 'lotto:my_tickets' %}">내 티켓 보기</a> |
+    <a href="{% url 'lotto:results' %}">이번 회차 당첨 결과 보기</a> |
+    <a href="{% url 'lotto:home' %}">홈으로</a>
+</p>
+</body>
+</html>
